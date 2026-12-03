@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap');
+
+:root { color-scheme: light; --ink: #354438; --muted: #788273; --cream: #fff8e9; --green: #537c4e; --pink: #f27b8d; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; color: var(--ink); background: var(--cream); font-family: 'Nunito', 'Trebuchet MS', sans-serif; }
+button { font: inherit; }
+.app-shell { width: min(100% - 32px, 620px); margin: 0 auto; padding: 18px 0 24px; }
+.topbar { display: flex; justify-content: space-between; align-items: center; padding: 0 2px 6px; }
+.brand { display: inline-flex; gap: 8px; align-items: center; color: var(--green); text-decoration: none; font-size: 15px; font-weight: 900; }
+.brand-flower { font-size: 25px; color: #ee8290; }
+.progress { display: flex; gap: 9px; align-items: center; padding: 8px 13px; border: 1px solid #f4e7c9; border-radius: 999px; background: #fffdf6; font-size: 14px; font-weight: 900; }
+.progress-label { color: var(--muted); font-weight: 700; }
+.welcome { position: relative; padding: 15px 10px 8px; text-align: center; }
+.sun { position: absolute; top: 21px; right: 12%; font-size: 30px; transform: rotate(12deg); }
+.eyebrow { margin: 0 0 4px; color: #de8b53; font-size: 12px; font-weight: 900; letter-spacing: .11em; text-transform: uppercase; }
+h1 { margin: 0; font-size: clamp(32px, 8vw, 43px); font-weight: 900; line-height: 1.02; letter-spacing: -.04em; }
+h1 span { color: #e87989; }
+.intro { margin: 9px 0 0; color: var(--muted); font-size: 15px; font-weight: 700; }
+.bee { position: absolute; left: 10%; bottom: -10px; font-size: 24px; transform: rotate(-15deg); }
+.garden { position: relative; margin: 15px 0 15px; padding: 17px 14px 14px; border: 2px solid #dfe9d2; border-radius: 27px; background: #edf4df; box-shadow: inset 0 -5px 0 #e4edda; }
+.garden::before, .garden::after { position: absolute; color: #a7c58d; font-size: 18px; content: '✿'; }
+.garden::before { top: 9px; left: 12px; }.garden::after { right: 12px; bottom: 8px; }
+.vowel-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.vowel-card { min-width: 0; padding: 8px 3px 7px; border: 2px solid transparent; border-radius: 19px; background: #fffdf7; color: var(--ink); cursor: pointer; transition: transform .16s, box-shadow .16s; box-shadow: 0 4px 0 #d9e3ce; touch-action: manipulation; }
+.vowel-card:hover { transform: translateY(-3px); }.vowel-card:active { transform: translateY(1px); box-shadow: 0 2px 0 #d9e3ce; }
+.vowel-card.selected { border-color: var(--card-color); box-shadow: 0 4px 0 var(--card-shadow); }
+.vowel-card .flower { display: block; font-size: 22px; line-height: 1; }
+.vowel-card .upper { display: block; margin-top: 2px; color: var(--card-color); font-size: clamp(36px, 11vw, 52px); font-weight: 900; line-height: 1; }
+.vowel-card .lower { display: block; color: var(--ink); font-size: 22px; font-weight: 900; line-height: 1.05; }
+.vowel-card .name { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; font-weight: 900; }
+.lesson { display: flex; align-items: center; gap: 13px; min-height: 93px; padding: 13px 15px; border: 1px solid #f4e1b9; border-radius: 22px; background: #fffdf7; box-shadow: 0 4px 0 #f4e9d1; }
+.lesson-icon { display: grid; width: 52px; height: 52px; flex: 0 0 52px; place-items: center; border-radius: 17px; background: #fff0d6; font-size: 28px; }
+.lesson-copy { flex: 1; min-width: 0; }.lesson-kicker { margin: 0 0 2px; color: #d89058; font-size: 11px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+.lesson h2 { margin: 0; font-size: 18px; font-weight: 900; line-height: 1.15; }.lesson-copy > p:last-child { margin: 3px 0 0; color: var(--muted); font-size: 12px; font-weight: 700; line-height: 1.3; }
+.sound-button { width: 45px; height: 45px; flex: 0 0 45px; border: 0; border-radius: 15px; background: #eaf3df; font-size: 21px; cursor: pointer; }
+.sound-button[hidden] { display: none; }
+.challenge { margin-top: 19px; padding: 15px 17px 11px; border-radius: 25px; background: #f9e9e9; }
+.challenge-heading { display: flex; align-items: center; gap: 11px; }.tiny-sparkle { color: #de8b53; font-size: 20px; }.challenge h2 { margin: 0; font-size: 20px; font-weight: 900; }.challenge h2 span { color: #e87989; font-size: 27px; }.challenge-icon { margin-left: auto; font-size: 30px; }
+.challenge-hint { margin: 3px 0 11px 31px; color: #806f69; font-size: 12px; font-weight: 700; }
+.quiz-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.quiz-choice { min-height: 49px; border: 2px solid #fff9f3; border-radius: 15px; background: #fffaf5; color: var(--ink); font-size: 26px; font-weight: 900; cursor: pointer; box-shadow: 0 3px 0 #eed8d6; touch-action: manipulation; }.quiz-choice:active { transform: translateY(2px); }.quiz-choice.correct { background: #e1f1d8; border-color: #9dc78d; }.quiz-choice.wrong { animation: wiggle .25s ease; background: #ffe0df; }
+.feedback { min-height: 17px; margin: 7px 0 0; text-align: center; color: #99766d; font-size: 12px; font-weight: 900; }
+footer { padding: 15px 0 0; text-align: center; color: #9b9a83; font-size: 11px; font-weight: 800; }
+.confetti { position: fixed; inset: 0; z-index: 3; overflow: hidden; pointer-events: none; }.confetti span { position: absolute; top: -20px; animation: fall 1.2s ease-in forwards; font-size: 22px; }
+@keyframes fall { to { transform: translateY(110vh) rotate(540deg); opacity: .2; } }@keyframes wiggle { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+@media (min-width: 520px) { .app-shell { padding-top: 24px; }.welcome { padding-top: 19px; }.vowel-grid { gap: 15px; }.vowel-card { padding: 11px 5px 9px; }.vowel-card .name { font-size: 12px; }.garden { padding: 20px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
