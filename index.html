@@ -3,24 +3,32 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#fff8e9" />
+    <meta name="theme-color" content="#f1c22e" />
     <meta name="description" content="Un juego alegre para aprender las vocales mayúsculas y minúsculas." />
     <title>El jardín de las vocales</title>
     <link rel="stylesheet" href="styles.css" />
     <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
   </head>
   <body>
-    <main class="app-shell">
-      <header class="topbar">
-        <a class="brand" href="#inicio" aria-label="El jardín de las vocales, inicio">
-          <span class="brand-flower" aria-hidden="true">✿</span><span>Mi jardín</span>
-        </a>
-        <div class="progress" aria-label="Progreso">
-          <span class="progress-label">Flores</span>
-          <span id="flower-count" aria-live="polite">🌼 0</span>
+    <header class="site-header">
+      <div class="top-strip"><div class="top-strip-inner"><span>✦ Un espacio para aprender jugando</span><span class="top-strip-note">¡Cada día una nueva aventura!</span></div></div>
+      <div class="navbar-main">
+        <div class="navbar-inner">
+          <a class="brand" href="#inicio" aria-label="El jardín de las vocales, inicio">
+            <span class="brand-flower" aria-hidden="true">✿</span><span>Mi jardín</span>
+          </a>
+          <nav class="main-nav" aria-label="Navegación principal">
+            <a href="#inicio">Inicio</a><a href="#vocales">Las vocales</a><a href="#challenge">A jugar</a>
+          </nav>
+          <div class="progress" aria-label="Progreso">
+            <span class="progress-label">Flores</span>
+            <span id="flower-count" aria-live="polite">🌼 0</span>
+          </div>
         </div>
-      </header>
+      </div>
+    </header>
 
+    <main class="app-shell">
       <section class="welcome" id="inicio">
         <div class="hero-copy">
           <p class="eyebrow">Aprender jugando es más divertido</p>
@@ -34,34 +42,47 @@
         </div>
       </section>
 
-      <section class="garden section-card" aria-label="Las cinco vocales">
-        <div class="section-title"><p class="eyebrow">Las protagonistas</p><h2>Conoce las vocales</h2><p>Toca cada letra para escucharla.</p></div>
+      <section class="features" aria-label="Aprende jugando">
+        <article class="feature-box feature-coral"><span aria-hidden="true">🔊</span><div><h2>Escucha</h2><p>Descubre cómo suena cada vocal.</p></div></article>
+        <article class="feature-box feature-yellow"><span aria-hidden="true">🔤</span><div><h2>Mira</h2><p>Mayúsculas y minúsculas juntas.</p></div></article>
+        <article class="feature-box feature-teal"><span aria-hidden="true">⭐</span><div><h2>Practica</h2><p>Encuentra la primera letra.</p></div></article>
+      </section>
+
+      <section class="garden" id="vocales" aria-label="Las cinco vocales">
+        <div class="section-title"><p class="eyebrow">¡Vamos a aprender!</p><h2>Las cinco vocales</h2><p>Toca una flor para escuchar su nombre.</p></div>
         <div id="vowel-grid" class="vowel-grid"></div>
       </section>
 
-      <section class="lesson" id="lesson" aria-live="polite" aria-atomic="true">
-        <div class="lesson-icon" id="lesson-icon" aria-hidden="true">🌷</div>
-        <div class="lesson-copy">
-          <p class="lesson-kicker" id="lesson-kicker">Elige una flor</p>
-          <h2 id="lesson-title">¿Qué vocal aprendemos?</h2>
-          <p id="lesson-text">Pulsa una letra para escucharla y verla en mayúscula y minúscula.</p>
+      <section class="lesson-wrap" aria-label="Aprende una vocal">
+        <div class="lesson" id="lesson" aria-live="polite" aria-atomic="true">
+          <div class="lesson-icon" id="lesson-icon" aria-hidden="true">🌷</div>
+          <div class="lesson-copy">
+            <p class="lesson-kicker" id="lesson-kicker">Elige una flor</p>
+            <h2 id="lesson-title">¿Qué vocal aprendemos?</h2>
+            <p id="lesson-text">Pulsa una letra para escucharla y verla en mayúscula y minúscula.</p>
+          </div>
+          <button class="sound-button" id="sound-button" type="button" aria-label="Escuchar de nuevo" hidden>🔊</button>
         </div>
-        <button class="sound-button" id="sound-button" type="button" aria-label="Escuchar de nuevo" hidden>🔊</button>
       </section>
 
-      <section class="challenge" id="challenge" aria-label="Juego de las vocales">
-        <div class="challenge-heading">
-          <div><p class="eyebrow">Reto del día</p><h2>¿Con qué vocal empieza?</h2></div>
-          <span class="challenge-icon" aria-hidden="true">🧺</span>
+      <section class="challenge-wrap" id="challenge" aria-label="Juego de las vocales">
+        <div class="challenge">
+          <div class="challenge-copy">
+            <p class="eyebrow">Reto del día</p>
+            <h2>¿Con qué vocal empieza?</h2>
+            <p class="challenge-hint" id="challenge-hint">Mira la palabra y elige su primera vocal.</p>
+            <span class="challenge-icon" aria-hidden="true">🧺</span>
+          </div>
+          <div class="challenge-play">
+            <div class="word-card" aria-live="polite" aria-atomic="true">
+              <span class="word-picture" id="word-picture" aria-hidden="true">🐻</span>
+              <span class="word-label" id="word-label">oso</span>
+              <button class="word-sound" id="word-sound" type="button" aria-label="Escuchar la palabra">🔊</button>
+            </div>
+            <div id="quiz-grid" class="quiz-grid"></div>
+            <p class="feedback" id="feedback" aria-live="polite">¡Tú puedes!</p>
+          </div>
         </div>
-        <p class="challenge-hint" id="challenge-hint">Mira la palabra y elige su primera vocal.</p>
-        <div class="word-card" aria-live="polite" aria-atomic="true">
-          <span class="word-picture" id="word-picture" aria-hidden="true">🐻</span>
-          <span class="word-label" id="word-label">oso</span>
-          <button class="word-sound" id="word-sound" type="button" aria-label="Escuchar la palabra">🔊</button>
-        </div>
-        <div id="quiz-grid" class="quiz-grid"></div>
-        <p class="feedback" id="feedback" aria-live="polite">¡Tú puedes!</p>
       </section>
 
       <footer>Hecho para aprender jugando <span aria-hidden="true">💛</span></footer>
