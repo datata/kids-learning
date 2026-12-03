@@ -22,14 +22,20 @@
       </header>
 
       <section class="welcome" id="inicio">
-        <div class="sun" aria-hidden="true">☀️</div>
-        <p class="eyebrow">¡Hola, exploradora!</p>
-        <h1>El jardín de<br /><span>las vocales</span></h1>
-        <p class="intro">Toca una letra y descubre su sonido.</p>
-        <div class="bee" aria-hidden="true">🐝</div>
+        <div class="hero-copy">
+          <p class="eyebrow">Aprender jugando es más divertido</p>
+          <h1>¡Hola,<br /><span>exploradora!</span></h1>
+          <p class="intro">Descubre las vocales y encuentra la primera letra de cada palabra.</p>
+          <a class="hero-button" href="#challenge">¡Vamos a jugar! <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <span class="hero-sun">☀️</span><span class="hero-book">📚</span><span class="hero-pencil">✏️</span>
+          <span class="hero-sparkle sparkle-one">✦</span><span class="hero-sparkle sparkle-two">✿</span>
+        </div>
       </section>
 
-      <section class="garden" aria-label="Las cinco vocales">
+      <section class="garden section-card" aria-label="Las cinco vocales">
+        <div class="section-title"><p class="eyebrow">Las protagonistas</p><h2>Conoce las vocales</h2><p>Toca cada letra para escucharla.</p></div>
         <div id="vowel-grid" class="vowel-grid"></div>
       </section>
 
@@ -43,13 +49,17 @@
         <button class="sound-button" id="sound-button" type="button" aria-label="Escuchar de nuevo" hidden>🔊</button>
       </section>
 
-      <section class="challenge" aria-label="Juego de las vocales">
+      <section class="challenge" id="challenge" aria-label="Juego de las vocales">
         <div class="challenge-heading">
-          <span class="tiny-sparkle" aria-hidden="true">✦</span>
-          <div><p class="eyebrow">¡A jugar!</p><h2>¿Dónde está <span id="challenge-letter">A</span>?</h2></div>
+          <div><p class="eyebrow">Reto del día</p><h2>¿Con qué vocal empieza?</h2></div>
           <span class="challenge-icon" aria-hidden="true">🧺</span>
         </div>
-        <p class="challenge-hint" id="challenge-hint">Toca la vocal que ves arriba.</p>
+        <p class="challenge-hint" id="challenge-hint">Mira la palabra y elige su primera vocal.</p>
+        <div class="word-card" aria-live="polite" aria-atomic="true">
+          <span class="word-picture" id="word-picture" aria-hidden="true">🐻</span>
+          <span class="word-label" id="word-label">oso</span>
+          <button class="word-sound" id="word-sound" type="button" aria-label="Escuchar la palabra">🔊</button>
+        </div>
         <div id="quiz-grid" class="quiz-grid"></div>
         <p class="feedback" id="feedback" aria-live="polite">¡Tú puedes!</p>
       </section>

@@ -1,26 +1,40 @@
 const vowels = [
-  { upper: 'A', lower: 'a', name: 'avión', emoji: '✈️', color: '#ef7180', shadow: '#f5cbd0', flower: '🌸' },
-  { upper: 'E', lower: 'e', name: 'estrella', emoji: '⭐', color: '#e5a52f', shadow: '#f3ddb0', flower: '🌼' },
-  { upper: 'I', lower: 'i', name: 'iglesia', emoji: '⛪', color: '#7b78ca', shadow: '#d8d6f1', flower: '🪻' },
-  { upper: 'O', lower: 'o', name: 'oso', emoji: '🐻', color: '#5e9d73', shadow: '#cde4d1', flower: '🌷' },
-  { upper: 'U', lower: 'u', name: 'uva', emoji: '🍇', color: '#aa70b9', shadow: '#e5d2ec', flower: '🌺' },
+  { upper: 'A', lower: 'a', name: 'avión', emoji: '✈️', color: '#ef7180', tint: '#fff0f0', shadow: '#f5cbd0', flower: '🌸', words: [{ name: 'avión', emoji: '✈️' }, { name: 'abeja', emoji: '🐝' }, { name: 'árbol', emoji: '🌳' }] },
+  { upper: 'E', lower: 'e', name: 'estrella', emoji: '⭐', color: '#e5a52f', tint: '#fff7df', shadow: '#f3ddb0', flower: '🌼', words: [{ name: 'elefante', emoji: '🐘' }, { name: 'estrella', emoji: '⭐' }, { name: 'erizo', emoji: '🦔' }] },
+  { upper: 'I', lower: 'i', name: 'isla', emoji: '🏝️', color: '#7b78ca', tint: '#f0efff', shadow: '#d8d6f1', flower: '🪻', words: [{ name: 'isla', emoji: '🏝️' }, { name: 'imán', emoji: '🧲' }, { name: 'iguana', emoji: '🦎' }] },
+  { upper: 'O', lower: 'o', name: 'oso', emoji: '🐻', color: '#5e9d73', tint: '#eaf7ed', shadow: '#cde4d1', flower: '🌷', words: [{ name: 'oso', emoji: '🐻' }, { name: 'ojo', emoji: '👁️' }, { name: 'oveja', emoji: '🐑' }] },
+  { upper: 'U', lower: 'u', name: 'uva', emoji: '🍇', color: '#aa70b9', tint: '#f8effc', shadow: '#e5d2ec', flower: '🌺', words: [{ name: 'uva', emoji: '🍇' }, { name: 'uno', emoji: '☝️' }, { name: 'unicornio', emoji: '🦄' }] },
 ];
 
 const grid = document.querySelector('#vowel-grid');
 const quizGrid = document.querySelector('#quiz-grid');
 const chosen = new Set();
 let active = null;
-let answer = vowels[Math.floor(Math.random() * vowels.length)];
+let question = null;
 let flowers = 0;
 
-function speak(letter) {
-  if (!('speechSynthesis' in window)) return;
+function spanishVoice() {
+  if (!('speechSynthesis' in window)) return null;
+  const voices = window.speechSynthesis.getVoices();
+  return voices.find((voice) => /^es(-|_)?es/i.test(voice.lang))
+    || voices.find((voice) => /^es/i.test(voice.lang))
+    || null;
+}
+
+function speak(text, rate = 0.78) {
+  if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) return;
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = 'es-ES';
+  utterance.rate = rate;
+  utterance.pitch = 1.08;
+  const voice = spanishVoice();
+  if (voice) utterance.voice = voice;
   window.speechSynthesis.cancel();
-  const voice = new SpeechSynthesisUtterance(letter);
-  voice.lang = 'es-ES';
-  voice.rate = 0.72;
-  voice.pitch = 1.15;
-  window.speechSynthesis.speak(voice);
+  window.speechSynthesis.speak(utterance);
+}
+
+function speakVowel(vowel) {
+  speak(`${vowel.upper} mayúscula. ${vowel.lower} minúscula. ${vowel.upper}, como ${vowel.name}.`);
 }
 
 function selectVowel(vowel) {
@@ -28,10 +42,11 @@ function selectVowel(vowel) {
   document.querySelectorAll('.vowel-card').forEach((card) => card.classList.toggle('selected', card.dataset.letter === vowel.upper));
   document.querySelector('#lesson-icon').textContent = vowel.emoji;
   document.querySelector('#lesson-kicker').textContent = `La vocal ${vowel.upper}`;
-  document.querySelector('#lesson-title').innerHTML = `<span style="color:${vowel.color};font-size:25px">${vowel.upper} ${vowel.lower}</span> como ${vowel.name}`;
+  document.querySelector('#lesson-title').textContent = `${vowel.upper} ${vowel.lower} como ${vowel.name}`;
+  document.querySelector('#lesson-title').style.color = vowel.color;
   document.querySelector('#lesson-text').textContent = `Mayúscula ${vowel.upper}, minúscula ${vowel.lower}. ¡${vowel.upper} de ${vowel.name}!`;
   document.querySelector('#sound-button').hidden = false;
-  speak(vowel.upper);
+  speakVowel(vowel);
   if (!chosen.has(vowel.upper)) {
     chosen.add(vowel.upper);
     flowers += 1;
@@ -45,6 +60,7 @@ vowels.forEach((vowel) => {
   card.className = 'vowel-card';
   card.dataset.letter = vowel.upper;
   card.style.setProperty('--card-color', vowel.color);
+  card.style.setProperty('--card-tint', vowel.tint);
   card.style.setProperty('--card-shadow', vowel.shadow);
   card.setAttribute('aria-label', `${vowel.upper} mayúscula, ${vowel.lower} minúscula, como ${vowel.name}`);
   card.innerHTML = `<span class="flower" aria-hidden="true">${vowel.flower}</span><span class="upper">${vowel.upper}</span><span class="lower">${vowel.lower}</span><span class="name">${vowel.name}</span>`;
@@ -53,23 +69,26 @@ vowels.forEach((vowel) => {
 });
 
 function newQuestion() {
-  answer = vowels[Math.floor(Math.random() * vowels.length)];
-  document.querySelector('#challenge-letter').textContent = answer.upper;
+  const vowel = vowels[Math.floor(Math.random() * vowels.length)];
+  const word = vowel.words[Math.floor(Math.random() * vowel.words.length)];
+  question = { vowel, word };
+  document.querySelector('#word-picture').textContent = word.emoji;
+  document.querySelector('#word-label').textContent = word.name.trim();
   document.querySelector('#feedback').textContent = '¡Tú puedes!';
   quizGrid.replaceChildren();
-  vowels.forEach((vowel) => {
+  vowels.forEach((option) => {
     const choice = document.createElement('button');
     choice.type = 'button';
     choice.className = 'quiz-choice';
-    choice.textContent = vowel.lower;
-    choice.setAttribute('aria-label', `Vocal ${vowel.lower} minúscula`);
+    choice.setAttribute('aria-label', `Vocal ${option.upper} mayúscula, ${option.lower} minúscula`);
+    choice.innerHTML = `<span>${option.upper}</span><span class="quiz-lower">${option.lower}</span>`;
     choice.addEventListener('click', () => {
-      if (vowel === answer) {
+      if (option === question.vowel) {
         choice.classList.add('correct');
-        document.querySelector('#feedback').textContent = '¡Sííí! ¡Encontraste la vocal! 🎉';
-        speak(answer.upper);
+        document.querySelector('#feedback').textContent = `¡Muy bien! ${question.word.name.trim()} empieza por ${option.upper}. 🎉`;
+        speak(`${question.word.name.trim()} empieza por ${option.upper}. ${option.lower} minúscula.`);
         celebrate();
-        window.setTimeout(newQuestion, 1450);
+        window.setTimeout(newQuestion, 1800);
       } else {
         choice.classList.add('wrong');
         document.querySelector('#feedback').textContent = '¡Prueba otra vez! 💛';
@@ -92,5 +111,7 @@ function celebrate() {
   }
 }
 
-document.querySelector('#sound-button').addEventListener('click', () => active && speak(active.upper));
+document.querySelector('#sound-button').addEventListener('click', () => active && speakVowel(active));
+document.querySelector('#word-sound').addEventListener('click', () => question && speak(question.word.name.trim(), 0.86));
+if ('speechSynthesis' in window) window.speechSynthesis.addEventListener('voiceschanged', spanishVoice);
 newQuestion();
