@@ -12,21 +12,47 @@ const chosen = new Set();
 let active = null;
 let question = null;
 let flowers = 0;
+let spanishVoices = [];
+let preferredVoiceURI = localStorage.getItem('vowel-voice-uri') || '';
 
-function spanishVoice() {
-  if (!('speechSynthesis' in window)) return null;
-  const voices = window.speechSynthesis.getVoices();
-  return voices.find((voice) => /^es(-|_)?es/i.test(voice.lang))
-    || voices.find((voice) => /^es/i.test(voice.lang))
-    || null;
+function voiceScore(voice) {
+  const name = voice.name.toLowerCase();
+  let score = /^es[-_]es$/i.test(voice.lang) ? 30 : 0;
+  if (/neural|natural|premium|google|microsoft|apple|m[oó]nica|paulina|jorge|helena|luc[ií]a|elena/.test(name)) score += 100;
+  if (voice.default) score += 5;
+  return score;
 }
 
-function speak(text, rate = 0.78) {
+function refreshVoices() {
+  if (!('speechSynthesis' in window)) return null;
+  spanishVoices = window.speechSynthesis.getVoices()
+    .filter((voice) => /^es([-_]|$)/i.test(voice.lang))
+    .sort((a, b) => voiceScore(b) - voiceScore(a));
+
+  const picker = document.querySelector('#voice-picker');
+  const options = [new Option('Automática', '')];
+  spanishVoices.forEach((voice) => options.push(new Option(`${voice.name} · ${voice.lang}`, voice.voiceURI)));
+  picker.replaceChildren(...options);
+  if (spanishVoices.some((voice) => voice.voiceURI === preferredVoiceURI)) {
+    picker.value = preferredVoiceURI;
+  } else if (spanishVoices.length) {
+    preferredVoiceURI = '';
+    picker.value = '';
+    localStorage.removeItem('vowel-voice-uri');
+  }
+}
+
+function spanishVoice() {
+  if (!spanishVoices.length) refreshVoices();
+  return spanishVoices.find((voice) => voice.voiceURI === preferredVoiceURI) || spanishVoices[0] || null;
+}
+
+function speak(text, rate = 0.9) {
   if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) return;
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = 'es-ES';
   utterance.rate = rate;
-  utterance.pitch = 1.08;
+  utterance.pitch = 1;
   const voice = spanishVoice();
   if (voice) utterance.voice = voice;
   window.speechSynthesis.cancel();
@@ -113,5 +139,14 @@ function celebrate() {
 
 document.querySelector('#sound-button').addEventListener('click', () => active && speakVowel(active));
 document.querySelector('#word-sound').addEventListener('click', () => question && speak(question.word.name.trim(), 0.86));
-if ('speechSynthesis' in window) window.speechSynthesis.addEventListener('voiceschanged', spanishVoice);
+document.querySelector('#voice-picker').addEventListener('change', (event) => {
+  preferredVoiceURI = event.target.value;
+  if (preferredVoiceURI) localStorage.setItem('vowel-voice-uri', preferredVoiceURI);
+  else localStorage.removeItem('vowel-voice-uri');
+  if (active) speakVowel(active);
+});
+if ('speechSynthesis' in window) {
+  refreshVoices();
+  window.speechSynthesis.addEventListener('voiceschanged', refreshVoices);
+}
 newQuestion();
